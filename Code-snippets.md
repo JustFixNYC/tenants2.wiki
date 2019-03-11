@@ -30,6 +30,16 @@ WHERE onb.lease_type = 'NYCHA' AND onb.pad_bbl <> '' AND onb.pad_bbl NOT IN (
 )
 ```
 
+Conversely, here's a query for users who _didn't_ self-report as NYCHA but are actually in a NYCHA BBL:
+
+```sql
+SELECT onb.user_id, onb.lease_type
+FROM onboarding_onboardinginfo as onb
+WHERE onb.lease_type <> 'NYCHA' AND onb.pad_bbl <> '' AND onb.pad_bbl IN (
+    SELECT pad_bbl from nycha_nychaproperty
+)
+```
+
 ## Listing users who have logged in since sending their letter of complaint
 
 ```sql
