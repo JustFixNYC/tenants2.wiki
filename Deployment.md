@@ -16,10 +16,9 @@ Just issue a PR against the default (`master`) branch.  Once the PR is merged, t
 
 The preferred way of deploying to production is to merge `master` into `production` via the command-line, which should result in a fast-forward.  This is preferred to a formal GitHub PR because a PR would create a merge commit, which would then require merging back into `master`, which is a hassle.
 
-This can be done via:
+This can be done via e.g.:
 
 ```
-git fetch
 git checkout production
 git merge master
 git push
