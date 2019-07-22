@@ -20,7 +20,7 @@ This can be done via e.g.:
 
 ```
 git checkout production
-git merge master
+git merge master --ff-only
 git push
 ```
 
