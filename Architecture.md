@@ -21,7 +21,11 @@ was designed with the following principles:
   anyone, regardless of any visual, motor, or cognitive
   impairments.
 
-* **Type safety**. Wherever possible, we use tools
+* **Stability**. A suite of unit and integration help
+  ensure that nothing accidentally breaks when we change
+  things.
+
+  Furthermore, wherever possible, we use tools
   like [TypeScript][] and [mypy][] to ensure that the site
   doesn't accidentally crash. These tools also allow us
   to more easily understand and refactor the codebase.
