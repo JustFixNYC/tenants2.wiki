@@ -75,6 +75,14 @@ The architecture consists of the following parts:
   model of their experience. In Gustafson's metaphor, this is the
   sugary candy shell our confection is encased in.
 
+  In technical terms, the platform behaves as a standard
+  "Web 1.0"-style application by default, but transforms
+  into a single-page application (SPA) if the browser has
+  the capabilities. A notable exception is if the user is
+  having technical issues with the site, in which case
+  they may opt-in to [compatibility mode][], which forces
+  the app back into "Web 1.0" behavior.
+
 * The **Django server** responds to all requests from the user's
   browser. We use a wide variety of Django's features, relying
   heavily on its model and form validation frameworks, as well
@@ -98,6 +106,7 @@ The architecture consists of the following parts:
   uses to gain insight about the user's housing situation (such as who
   the user's landlord is, given their address).
 
+[compatibility mode]: https://github.com/JustFixNYC/tenants2/pull/193
 [jsavail]: https://gds.blog.gov.uk/2013/10/21/how-many-people-are-missing-out-on-javascript-enhancement/
 [NYCDB]: https://github.com/nycdb/nycdb
 [tasty]: https://adaptivewebdesign.info/1st-edition/read/chapter-1.html#tasty-at-any-level
