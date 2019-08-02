@@ -98,7 +98,6 @@ The architecture consists of the following parts:
   uses to gain insight about the user's housing situation (such as who
   the user's landlord is, given their address).
 
-[forms]: https://docs.djangoproject.com/en/2.2/topics/forms/
 [jsavail]: https://gds.blog.gov.uk/2013/10/21/how-many-people-are-missing-out-on-javascript-enhancement/
 [NYCDB]: https://github.com/nycdb/nycdb
 [tasty]: https://adaptivewebdesign.info/1st-edition/read/chapter-1.html#tasty-at-any-level
