@@ -54,7 +54,7 @@ was designed with the following principles:
 [mypy]: http://mypy-lang.org/
 [CSP]: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
 
-## A concrete example
+## A concrete example: the address field
 
 To illustrate some of the core principles in action, we can examine
 the address field used by the platform.
@@ -62,8 +62,8 @@ the address field used by the platform.
 If the user’s JavaScript and the
 [NYC Planning Labs GeoSearch API][geosearch] are working, we present
 the user with a progressively-enhanced auto-complete experience that
-is made accessible to screen-readers via the excellent [Downshift][]
-component:
+is made accessible to assistive technologies via the excellent
+[Downshift][] component:
 
 > <img src="images/address-autocomplete.png">
 
@@ -82,6 +82,57 @@ that the geocoded address is correct.
 
 [geosearch]: https://geosearch.planninglabs.nyc/
 [Downshift]: https://github.com/downshift-js/downshift
+
+## Balancing tradeoffs: compatibility mode
+
+Sometimes core principles can be at odds. For example, consider the
+hamburger menu at the top-right of the page on mobile devices. When
+the page first appears, we'd like the menu to be collapsed:
+
+> <img src="images/hamburger-collapsed.png">
+
+Once the user activates the menu, it should expand:
+
+> <img src="images/hamburger-expanded.png">
+
+However, our principle of **progressive enhancement** dictates that
+we shouldn't assume the user has JavaScript available, which means
+that, in order to for the content of the hamburger menu to be accessible,
+the hamburger menu needs to be _expanded_ before the page has loaded
+and activated its JavaScript.
+
+However, this violates our principle of **seamlessness**, as many
+users loading the page will see the hamburger menu expanded for a
+split-second and then immediately collapse. That's janky.
+
+One way to balance these conflicting principles is by recognizing
+that the [vast majority of users][govuk_jsavail] will have JavaScript
+available. If we optimize for this case (by displaying the hamburger
+menu collapsed while the page is loading) but allow users who are left
+behind to indicate that things aren't working for them, we can
+potentially preserve both principles.
+
+We currently do this by leveraging a feature we call [compatibility mode][].
+This feature is intended as a general-purpose resiliency mechanism in the
+case of unexpected JavaScript errors, but we can also use it to balance
+progressive enhancement with seamlessness.
+
+By default, the user isn't in compatibility mode, so we send initial page
+content assuming that JavaScript will eventually load in the user's
+browser. However, if the user's browser has JavaScript disabled or our
+main JavaScript bundle doesn't load, the user will see the following at
+the bottom of their screen:
+
+> <img src="images/compatibility-mode-activate.png">
+
+If they click "Activate compatibility mode", the page will re-load, but
+with the hamburger menu (and possibly other page elements) expanded,
+allowing the user to access the full functionality of the site.
+
+Once they're in compatibility mode, of course, they can always disable
+it:
+
+> <img src="images/compatibility-mode-deactivate.png">
 
 ## Architectural overview
 
