@@ -16,7 +16,7 @@ was designed with the following principles:
   At an implementation level, this means we use a combination
   of server-side rendering (SSR) with JavaScript feature
   detection to ensure that users are given the best possible
-  experience. For more details, see the [architecture](Architecture)
+  experience. For more details, see the [Architecture](Architecture)
   section.
 
 * **Seamlessness**. End-users should not experience layout
@@ -139,3 +139,6 @@ the bottom of their screen:
 If they click "Activate compatibility mode", the page will re-load, but
 with the hamburger menu (and possibly other page elements) expanded,
 allowing the user to access the full functionality of the site.
+
+[govuk_jsavail]: https://gds.blog.gov.uk/2013/10/21/how-many-people-are-missing-out-on-javascript-enhancement/
+[compatibility mode]: https://github.com/JustFixNYC/tenants2/pull/193

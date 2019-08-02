@@ -1,5 +1,5 @@
 The JustFix.nyc Tenant Platform's architecture is derived
-from its [core principles](Core-principles).
+from its [Core principles](Core-principles).
 
 <img src="images/architecture.svg" alt="The browser communicates with a Django server via HTTP GET/POST in the baseline state and GraphQL when progressively-enhanced. The Django server communicates with a JSX rendering service and a Postgres database.">
 
