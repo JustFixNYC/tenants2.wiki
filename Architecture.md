@@ -66,8 +66,8 @@ The architecture consists of the following parts:
   embellished with visual styling--the chocolate slathered on the
   peanut, as Gustafson would say.
 
-  Finally, if JavaScript is available and
-  [has been delivered to the browser][jsavail] successfully,
+  Finally, if JavaScript is [available][sil_jsavail] and
+  has been [delivered][govuk_jsavail] to the browser successfully,
   the experience is further enhanced with
   additional interactivity. Some fields are embellished
   with autocomplete functionality; forms are submitted via GraphQL,
@@ -107,6 +107,7 @@ The architecture consists of the following parts:
   the user's landlord is, given their address).
 
 [compatibility mode]: https://github.com/JustFixNYC/tenants2/pull/193
-[jsavail]: https://gds.blog.gov.uk/2013/10/21/how-many-people-are-missing-out-on-javascript-enhancement/
+[sil_jsavail]: https://kryogenix.org/code/browser/everyonehasjs.html
+[govuk_jsavail]: https://gds.blog.gov.uk/2013/10/21/how-many-people-are-missing-out-on-javascript-enhancement/
 [NYCDB]: https://github.com/nycdb/nycdb
 [tasty]: https://adaptivewebdesign.info/1st-edition/read/chapter-1.html#tasty-at-any-level
