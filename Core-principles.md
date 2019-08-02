@@ -89,8 +89,8 @@ borough:
 
 Additionally, because geocoding needs to be done after the user submits
 the form, if the geocoded address is significantly different from the
-one the user entered, a modal is shown that allows the user to confirm
-that the geocoded address is correct.
+one the user entered, a modal dialog is shown that allows the user to
+confirm that the geocoded address is correct.
 
 [geosearch]: https://geosearch.planninglabs.nyc/
 [Downshift]: https://github.com/downshift-js/downshift
