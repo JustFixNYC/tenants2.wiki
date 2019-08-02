@@ -25,6 +25,10 @@ was designed with the following principles:
   anyone, regardless of any visual, motor, or cognitive
   impairments.
 
+  This means, for example, that the site needs to be fully
+  usable via the keyboard, screen readers, or other
+  assistive technologies (ATs).
+
 * **Stability**. A suite of unit and integration help
   ensure that nothing accidentally breaks when we change
   things.
