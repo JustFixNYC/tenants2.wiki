@@ -1,1 +1,11 @@
-Welcome to the tenants2 wiki!
+* [Core principles](Core-principles) explains the main principles
+  behind the design of the JustFix Tenant Platform.
+
+* [Architecture](Architecture) describes a very high-level overview
+  of the architecutre of the platform.
+
+* [Deployment](Deployment) explains the various deployments of
+  the platform, and how to push a new deployment.
+
+* [Code snippets](Code-snippets) contains some code snippets that
+  might be useful for one-off use.
