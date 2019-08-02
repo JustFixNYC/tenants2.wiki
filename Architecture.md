@@ -54,6 +54,35 @@ was designed with the following principles:
 [mypy]: http://mypy-lang.org/
 [CSP]: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
 
+## A concrete example
+
+To illustrate some of the core principles in action, we can examine
+the address field used by the platform.
+
+If the user’s JavaScript and the
+[NYC Planning Labs GeoSearch API][geosearch] are working, we present
+the user with a progressively-enhanced auto-complete experience that
+is made accessible to screen-readers via the excellent [Downshift][]
+component:
+
+> <img src="images/address-autocomplete.png">
+
+However, if either one of these prerequisites isn’t met--or if a network
+error occurs while the user is using the widget--the user sees the
+baseline user interface, which involves a non-autocompleting address
+field and an additional set of radio buttons asking for the user’s
+borough:
+
+> <img src="images/address-baseline.png">
+
+Additionally, because geocoding needs to be done after the user submits
+the form, if the geocoded address is significantly different from the
+one the user entered, a modal is shown that allows the user to confirm
+that the geocoded address is correct.
+
+[geosearch]: https://geosearch.planninglabs.nyc/
+[Downshift]: https://github.com/downshift-js/downshift
+
 ## Architectural overview
 
 <img src="images/architecture.svg" alt="The browser communicates with a Django server via HTTP GET/POST in the baseline state and GraphQL when progressively-enhanced. The Django server communicates with a JSX rendering service and a Postgres database.">
