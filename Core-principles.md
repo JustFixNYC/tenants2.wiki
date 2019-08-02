@@ -77,7 +77,7 @@ the user with a progressively-enhanced auto-complete experience that
 is made accessible to assistive technologies via the excellent
 [Downshift][] component:
 
-> <img src="images/address-autocomplete.png">
+> <img src="images/address-autocomplete.png" alt="Screenshot of an address field with a partial address typed in it, and a drop-down menu with autocomplete suggestions">
 
 However, if either one of these prerequisites isn’t met--or if a network
 error occurs while the user is using the widget--the user sees the
@@ -85,7 +85,7 @@ baseline user interface, which involves a non-autocompleting address
 field and an additional set of radio buttons asking for the user’s
 borough:
 
-> <img src="images/address-baseline.png">
+> <img src="images/address-baseline.png" alt="Screenshot of an address field with a partial address typed in it, and a radio button group with the boroughs of New York City in it">
 
 Additionally, because geocoding needs to be done after the user submits
 the form, if the geocoded address is significantly different from the
@@ -101,11 +101,11 @@ Sometimes core principles can be at odds. For example, consider the
 hamburger menu at the top-right of the page on mobile devices. When
 the page first appears, we'd like the menu to be collapsed:
 
-> <img src="images/hamburger-collapsed.png">
+> <img src="images/hamburger-collapsed.png" alt="Screenshot of the JustFix Tenant Platform on a mobile device with the hamburger menu collapsed">
 
 Once the user activates the menu, it should expand:
 
-> <img src="images/hamburger-expanded.png">
+> <img src="images/hamburger-expanded.png" alt="Screenshot of the JustFix Tenant Platform on a mobile device with the hamburger menu expanded">
 
 However, our principle of **progressive enhancement** dictates that
 we shouldn't assume the user has JavaScript available, which means
@@ -135,7 +135,7 @@ browser. However, if the user's browser has JavaScript disabled or our
 main JavaScript bundle doesn't load, the user will see the following at
 the bottom of their screen:
 
-> <img src="images/compatibility-mode-activate.png">
+> <img src="images/compatibility-mode-activate.png" alt="Screenshot of the JustFix Tenant Platform with a red alert at the bottom with the text &quot;Having problems using this page? We're sorry for the inconvenience. Activate this site's compatibility mode for a better experience.&quot; and a button labeled &quot;Activate compatibility mode&quot;">
 
 If they click "Activate compatibility mode", the page will re-load, but
 with the hamburger menu (and possibly other page elements) expanded,
