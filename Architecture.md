@@ -5,11 +5,15 @@ was designed with the following principles:
 
 * **Progressive enhancement**. JustFix services are used by
   tenants in a wide variety of devices and contexts that are
-  difficult to predict. Due to this, we strive to build the
-  platform in such a way that a baseline experience works on
-  virtually any browser, and may optionally become progressively
-  enhanced to harness the capabilities of the user's device
-  and network connection.
+  difficult to predict. For example, many low-income individuals
+  may need to use our services on computers with ancient
+  browsers in housing court, or they may use older cell
+  phones with outdated browsers.
+  
+  Due to this, we strive to build the platform in such a way
+  that a baseline experience works on virtually any browser,
+  and may optionally become progressively enhanced to harness
+  the capabilities of the user's device and network connection.
 
 * **Seamlessness**. End-users should not experience layout
   instability or "jank" when using the site. For example,
