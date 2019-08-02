@@ -33,15 +33,6 @@ was designed with the following principles:
   usable via the keyboard, screen readers, or other
   assistive technologies (ATs).
 
-* **Stability**. A suite of unit and integration help
-  ensure that nothing accidentally breaks when we change
-  things.
-
-  Furthermore, wherever possible, we use tools
-  like [TypeScript][] and [mypy][] to ensure that the site
-  doesn't accidentally crash. These tools also allow us
-  to more easily understand and refactor the codebase.
-
 * **Resiliency**. The platform is designed to work when
   third-party services may be down or unavailable. As a
   corollary, whenever possible, integration with third-party
@@ -53,6 +44,15 @@ was designed with the following principles:
   runs. To address this, the site's [compatibility mode][]
   serves as a kind of safety net, essentially allowing users
   to opt-in to a JavaScript-free experience.
+
+* **Stability**. A suite of unit and integration help
+  ensure that nothing accidentally breaks when we change
+  things.
+
+  Furthermore, wherever possible, we use tools
+  like [TypeScript][] and [mypy][] to ensure that the site
+  doesn't accidentally crash. These tools also allow us
+  to more easily understand and refactor the codebase.
 
 * **Security**. The platform should be resistant to
   malicious attacks through the use of best practices
