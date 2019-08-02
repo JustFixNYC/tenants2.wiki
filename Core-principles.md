@@ -2,8 +2,8 @@ The JustFix.nyc Tenant Platform (sometimes called "tenants2")
 was designed with the following principles:
 
 * **Progressive enhancement**. JustFix services are used by
-  tenants in a wide variety of devices and contexts that are
-  difficult to predict. For example, many low-income individuals
+  tenants on a wide variety of devices and in a wide variety
+  of contexts. For example, many low-income individuals
   may need to use our services on computers with ancient
   browsers in housing court, or they may use older cell
   phones with outdated browsers.
