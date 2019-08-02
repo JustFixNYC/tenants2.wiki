@@ -15,6 +15,11 @@ was designed with the following principles:
   and may optionally become progressively enhanced to harness
   the capabilities of the user's device and network connection.
 
+  At an implementation level, this means we use a combination
+  of server-side rendering (SSR) with JavaScript feature
+  detection to ensure that users are given the best possible
+  experience.
+
 * **Seamlessness**. End-users should not experience layout
   instability or "jank" when using the site. For example,
   the initial page load should not result in different
@@ -42,6 +47,13 @@ was designed with the following principles:
   third-party services may be down or unavailable. As a
   corollary, whenever possible, integration with third-party
   services should be optional, rather than required.
+
+  Furthermore, browser environments are quite unpredictable,
+  and it's possible that, despite our best efforts, some
+  browsers may raise unexpected errors when our JavaScript
+  runs. To address this, the site's [compatibility mode][]
+  serves as a kind of safety net, essentially allowing users
+  to opt-in to a JavaScript-free experience.
 
 * **Security**. The platform should be resistant to
   malicious attacks through the use of best practices
