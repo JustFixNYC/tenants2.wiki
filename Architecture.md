@@ -76,7 +76,9 @@ The architecture consists of the following parts:
   sugary candy shell our confection is encased in.
 
 * The **Django server** responds to all requests from the user's
-  browser.
+  browser. We use a wide variety of Django's features, relying
+  heavily on its model and form validation frameworks, as well
+  as its administrative user interface.
 
 * The **JSX rendering service**, sometimes called "lambda", is
   responsible for rendering the user's intial page content (this
@@ -92,8 +94,11 @@ The architecture consists of the following parts:
 * The **Postgres database** stores all user data.
 
   Note that it is independent from an optional, secondary database
-  containing open data about NYC ([NYCDB][]).
+  containing open data about NYC ([NYCDB][]), which the platform
+  uses to gain insight about the user's housing situation (such as who
+  the user's landlord is, given their address).
 
+[forms]: https://docs.djangoproject.com/en/2.2/topics/forms/
 [jsavail]: https://gds.blog.gov.uk/2013/10/21/how-many-people-are-missing-out-on-javascript-enhancement/
 [NYCDB]: https://github.com/nycdb/nycdb
 [tasty]: https://adaptivewebdesign.info/1st-edition/read/chapter-1.html#tasty-at-any-level
