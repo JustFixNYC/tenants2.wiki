@@ -31,7 +31,7 @@ was designed with the following principles:
 
   This means, for example, that the site needs to be fully
   usable via the keyboard, screen readers, or other
-  assistive technologies (ATs).
+  [assistive technologies (ATs)][AT].
 
 * **Resiliency**. The platform is designed to work when
   third-party services may be down or unavailable. As a
@@ -61,6 +61,7 @@ was designed with the following principles:
   and other measures should be taken to ensure that
   users and their data are safe.
 
+[AT]: https://webaccess.berkeley.edu/resources/assistive-technology
 [TypeScript]: https://www.typescriptlang.org/
 [mypy]: http://mypy-lang.org/
 [CSP]: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
