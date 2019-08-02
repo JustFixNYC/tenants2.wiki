@@ -129,11 +129,6 @@ If they click "Activate compatibility mode", the page will re-load, but
 with the hamburger menu (and possibly other page elements) expanded,
 allowing the user to access the full functionality of the site.
 
-Once they're in compatibility mode, of course, they can always disable
-it:
-
-> <img src="images/compatibility-mode-deactivate.png">
-
 ## Architectural overview
 
 <img src="images/architecture.svg" alt="The browser communicates with a Django server via HTTP GET/POST in the baseline state and GraphQL when progressively-enhanced. The Django server communicates with a JSX rendering service and a Postgres database.">
