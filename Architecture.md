@@ -92,8 +92,8 @@ The architecture consists of the following parts:
   responsible for rendering the user's intial page content (this
   mechanism is sometimes referred to as "server-side rendering", or SSR).
   This helps ensure that the user's experience is seamless,
-  and also makes it possible for the site to work independently
-  of JavaScript.
+  and also makes it possible for the site to work without JavaScript
+  on the client-side.
 
   At present, this service is spawned as a subprocess by the Django
   server, rather than being a separate server accessed over the
