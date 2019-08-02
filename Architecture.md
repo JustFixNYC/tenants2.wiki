@@ -60,7 +60,7 @@ was designed with the following principles:
 
 The architecture consists of the following parts:
 
-* The user's **browser** needs to be capable of rendering HTML and
+* The user's **browser** only needs to be capable of rendering HTML and
   submitting forms via standard HTTP GET and POST. This is the
   peanut from Aaron Gustafson's
   [M&M metaphor for progressive enhancement][tasty].
@@ -74,9 +74,9 @@ The architecture consists of the following parts:
   has been [delivered][govuk_jsavail] to the browser successfully,
   the experience is further enhanced with
   additional interactivity. Some fields are embellished
-  with autocomplete functionality; forms are submitted via GraphQL,
-  and page transitions make it easier for users to have a mental
-  model of their experience. In Gustafson's metaphor, this is the
+  with autocomplete functionality; forms are submitted asynchronously
+  via GraphQL, and page transitions make it easier for users to have a
+  mental model of their experience. In Gustafson's metaphor, this is the
   sugary candy shell our confection is encased in.
 
   In technical terms, the platform behaves as a standard
