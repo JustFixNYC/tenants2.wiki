@@ -6,9 +6,11 @@ Some of tenants2's dependencies are taken from our monorepo, [justfix-ts](https:
 
 This can be done via the [`yarn link`](https://yarnpkg.com/lang/en/docs/cli/link/) command.
 
+The rest of these instructions will assume you want to make live changes to `@justfixnyc/geosearch-requester`, for sake of example.
+
 ### Setting up the dependency
 
-First, in a terminal you'll want to get the monorepo up and running; see the [justfix-ts README](https://github.com/JustFixNYC/justfix-ts#readme) for instructions. For now we'll assume you want to make live changes to `@justfixnyc/geosearch-requester` for sake of example.  Go into that package's directory and run:
+First, in a terminal you'll want to get the monorepo up and running; see the [justfix-ts README](https://github.com/JustFixNYC/justfix-ts#readme) for instructions. Go into the package directory for `@justfixnyc/geosearch-requester` and run:
 
 ```
 yarn link
