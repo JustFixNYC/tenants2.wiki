@@ -1,5 +1,9 @@
 This page contains some code snippets that might be useful for one-off use. Since they're not part of the primary codebase, of course, they may not work anymore. Please feel free to delete or update them if that's the case.
 
+## Determining when a RapidPro contact was added to a contact group
+
+Work on this was done in [#902](https://github.com/JustFixNYC/tenants2/pull/902) but the code was never merged because it wasn't needed more than once.
+
 ## Caching derived data for onboarding
 
 [#401](https://github.com/JustFixNYC/tenants2/pull/401) contained a snippet we can run when we add a new derived data field for onboarding:
