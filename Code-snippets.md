@@ -1,8 +1,9 @@
 This page contains some code snippets that might be useful for one-off use. Since they're not part of the primary codebase, of course, they may not work anymore. Please feel free to delete or update them if that's the case.
 
-## Determining when a RapidPro contact was added to a contact group
+## RapidPro snippets
 
-Work on this was done in [#902](https://github.com/JustFixNYC/tenants2/pull/902) but the code was never merged because it wasn't needed more than once.
+* **Migrating a custom field from RapidPro to a Django model** - See the [comment in #925](https://github.com/JustFixNYC/tenants2/pull/925#issuecomment-553574986).
+* **Determining when a RapidPro contact was added to a contact group** - Work on this was done in [#902](https://github.com/JustFixNYC/tenants2/pull/902) but the code was never merged because it wasn't needed more than once.
 
 ## Caching derived data for onboarding
 
