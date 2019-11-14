@@ -3,6 +3,7 @@ This page contains some code snippets that might be useful for one-off use. Sinc
 ## RapidPro snippets
 
 * **Migrating a custom field from RapidPro to a Django model** - See the [comment in #925](https://github.com/JustFixNYC/tenants2/pull/925#issuecomment-553574986).
+* **Finding users dropped by follow-up campaigns** - See [#919](https://github.com/JustFixNYC/tenants2/pull/919).
 * **Determining when a RapidPro contact was added to a contact group** - Work on this was done in [#902](https://github.com/JustFixNYC/tenants2/pull/902) but the code was never merged because it wasn't needed more than once.
 
 ## Caching derived data for onboarding
