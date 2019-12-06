@@ -6,6 +6,10 @@ This page contains some code snippets that might be useful for one-off use. Sinc
 * **Finding users dropped by follow-up campaigns** - See [#919](https://github.com/JustFixNYC/tenants2/pull/919).
 * **Determining when a RapidPro contact was added to a contact group** - Work on this was done in [#902](https://github.com/JustFixNYC/tenants2/pull/902) but the code was never merged because it wasn't needed more than once.
 
+## Finding users in a WoW portfolio
+
+To find users in a portfolio that's rooted in a BBL (using Who Owns What's algorithm), see [#944](https://github.com/JustFixNYC/tenants2/pull/944).
+
 ## Caching derived data for onboarding
 
 [#401](https://github.com/JustFixNYC/tenants2/pull/401) contained a snippet we can run when we add a new derived data field for onboarding:
