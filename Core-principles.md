@@ -73,17 +73,17 @@ the address field used by the platform.
 
 If the user’s JavaScript and the
 [NYC Planning Labs GeoSearch API][geosearch] are working, we present
-the user with a progressively-enhanced auto-complete experience that
-is made accessible to assistive technologies via the excellent
+the user with a **progressively-enhanced** auto-complete experience that
+is made **accessible** to assistive technologies via the excellent
 [Downshift][] component:
 
 > <img src="images/address-autocomplete.png" alt="Screenshot of an address field with a partial address typed in it, and a drop-down menu with autocomplete suggestions">
 
 However, if either one of these prerequisites isn’t met--or if a network
-error occurs while the user is using the widget--the user sees the
-baseline user interface, which involves a non-autocompleting address
-field and an additional set of radio buttons asking for the user’s
-borough:
+error occurs while the user is using the widget--we try our
+best to be **resilient**.  So the user sees the baseline user interface,
+which involves a non-autocompleting address field and an additional set
+of radio buttons asking for the user’s borough:
 
 > <img src="images/address-baseline.png" alt="Screenshot of an address field with a partial address typed in it, and a radio button group with the boroughs of New York City in it">
 
@@ -125,7 +125,7 @@ behind to indicate that things aren't working for them, we can
 potentially preserve both principles.
 
 We currently do this by leveraging a feature we call [compatibility mode][].
-This feature is intended as a general-purpose resiliency mechanism in the
+This feature is intended as a general-purpose **resiliency** mechanism in the
 case of unexpected JavaScript errors, but we can also use it to balance
 progressive enhancement with seamlessness.
 
