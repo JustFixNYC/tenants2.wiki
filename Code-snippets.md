@@ -1,5 +1,9 @@
 This page contains some code snippets that might be useful for one-off use. Since they're not part of the primary codebase, of course, they may not work anymore. Please feel free to delete or update them if that's the case.
 
+## PRs with code snippets
+
+The ["code snippet" label](https://github.com/JustFixNYC/tenants2/issues?utf8=%E2%9C%93&q=label%3A%22code+snippet%22+) can be used to identify pull requests that have code snippets.
+
 ## RapidPro snippets
 
 * **Migrating a custom field from RapidPro to a Django model** - See the [comment in #925](https://github.com/JustFixNYC/tenants2/pull/925#issuecomment-553574986).
