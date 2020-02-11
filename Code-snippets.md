@@ -2,7 +2,7 @@ This page contains some code snippets that might be useful for one-off use. Sinc
 
 ## PRs with code snippets
 
-The ["code snippet" label](https://github.com/JustFixNYC/tenants2/issues?utf8=%E2%9C%93&q=label%3A%22code+snippet%22+) can be used to identify, and search for, pull requests that have code snippets.
+The ["code snippet" label](https://github.com/JustFixNYC/tenants2/issues?utf8=%E2%9C%93&q=label%3A%22code+snippet%22+) can be used to identify and search for pull requests that have code snippets.
 
 ## RapidPro snippets
 
