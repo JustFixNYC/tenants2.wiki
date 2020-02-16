@@ -12,3 +12,5 @@
 
 * [Development tips](Development-tips) contains various advice that
   is out of the scope of the project README.
+
+* [Useful NYC addresses](Useful-NYC-addresses) contains NYC addresses that are useful to test with.
