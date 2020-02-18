@@ -1,5 +1,7 @@
 The following are some NYC addresses that are useful to test with, to make sure that the tenant platform works across a variety of housing situations.
 
+Note that as time passes, the nature of some of these addresses might change, e.g. the address of a building without an HPD Registration may become invalid if its owner actually registers with HPD.
+
 | Description | Address |
 | --- | --- |
 | HPD registered | 654 PARK PLACE, Brooklyn |
