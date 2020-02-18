@@ -14,3 +14,5 @@
   is out of the scope of the project README.
 
 * [Useful NYC addresses](Useful-NYC-addresses) contains NYC addresses that are useful to test with.
+
+* [Setting up Visual Studio Code](Setting-up-Visual-Studio-Code) documents how to work on the codebase using VSCode.
