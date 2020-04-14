@@ -10,6 +10,14 @@ The ["code snippet" label](https://github.com/JustFixNYC/tenants2/issues?utf8=%E
 * **Finding users dropped by follow-up campaigns** - See [#919](https://github.com/JustFixNYC/tenants2/pull/919).
 * **Determining when a RapidPro contact was added to a contact group** - Work on this was done in [#902](https://github.com/JustFixNYC/tenants2/pull/902) but the code was never merged because it wasn't needed more than once.
 
+## Deleting all DocuSign envelopes
+
+This is especially useful when working on the DocuSign envelope generation code: because we actually cache envelopes, it one actually has to re-generate PDF forms to generate a new envelope, which can be a bit of a pain, so going into `python manage.py shell` and deleting all envelopes from your development database can be useful:
+
+```python
+from hpaction.models import DocusignEnvelope; DocusignEnvelope.objects.all().delete()
+```
+
 ## Finding users in a WoW portfolio
 
 To find users in a portfolio that's rooted in a BBL (using Who Owns What's algorithm), see [#944](https://github.com/JustFixNYC/tenants2/pull/944).
