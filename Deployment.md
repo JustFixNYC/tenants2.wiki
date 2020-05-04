@@ -33,3 +33,12 @@ Once the PR is merged, `production` should be merged back into `master` to ensur
 ### Fallback method: using `deploy.py` from the command-line
 
 If CircleCI or GitHub is down, a deployment can be made by running `deploy.py heroku` directly from the command-line.  This requires setting up the Heroku CLI and is generally discouraged.
+
+## Migrations and zero-downtime deploys
+
+As of [#1366](https://github.com/JustFixNYC/tenants2/pull/1366) we have support for [Heroku preboot](https://devcenter.heroku.com/articles/preboot), which allows us to have zero-downtime deploys.  Because the
+vast majority of our deploys to production don't involve database migrations that would break old backend code running against our database, this is the default way that production deploys work: any migrations that run are assumed to be backwards-compatible, the site is never put into [maintenance mode](https://devcenter.heroku.com/articles/maintenance-mode), and new dynos are booted up and running before old dynos are decommissioned.  This makes new deploys seamless for end-users.
+
+However, if a backwards-incompatible database migration is required, developers should [disable Heroku preboot](https://devcenter.heroku.com/articles/preboot#enabling-and-disabling-preboot) prior to pushing to production.  This will cause the deployment script to put the site into maintenance mode while migrations are run, and then Heroku will immediately decommission all dynos running old code before starting up new dynos, which will result in a couple minutes during which network requests to the site will appear to "hang" to visitors.  The combination of this hanging with the prior maintenance mode screen isn't great, so such pushes should preferably be done when the site has few visitors.
+
+Once the push to production has been made, developers should re-enable Heroku preboot.
