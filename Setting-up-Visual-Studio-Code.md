@@ -22,8 +22,48 @@ This is easy because VSCode comes with TypeScript support out-of-the-box:
 
 1. Use the Command Palette to run the "TypeScript: Select TypeScript Version..." command and choose "Use Workspace Version".
 
+2. Install Dirk Baeumer's [VS Code ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint).  Note that we use custom rules as of [#1444](https://github.com/JustFixNYC/tenants2/pull/1444), so you will need to tell the extension about them; see below for more details.
+
+### Other setup
+
+We use Prettier for our JS/TS, as well as some other file formats like JSON and SCSS, so you may want to install Esben Petersen's [Prettier Formatter for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode).
+
 ## Usage
 
 Editing TypeScript is _extremely_ responsive, as it updates your code with syntax highlighting on every keypress.
 
 However, feedback for your Python code isn't nearly as quick: you need to save a Python file once you've made changes in order to see feedback from flake8 and mypy.  And sometimes the location of an error's squiggly underline is further away from the actual cause of the error than you'd expect it to be.  But still, it's way better than having to constantly re-run the tool from the command-line and manually find all the lines yourself!
+
+## Example `.vscode/settings.json`
+
+You can use the following `settings.json` as a template:
+
+```json
+{
+    "python.linting.pylintEnabled": false,
+    "python.linting.flake8Enabled": true,
+    "python.linting.enabled": true,
+    "python.linting.mypyEnabled": true,
+    "eslint.options": {
+        "rulePaths": ["frontend/eslint/rules"]
+    },
+    "[typescriptreact]": {
+        "editor.tabSize": 2,
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescript]": {
+        "editor.tabSize": 2,
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[python]": {
+        "editor.detectIndentation": false,
+        "editor.tabSize": 4
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+}
+```
