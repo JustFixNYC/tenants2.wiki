@@ -66,6 +66,8 @@ You can use the following `settings.json` as a template:
 
 Experimental support for VSCode's [remote container development](https://code.visualstudio.com/docs/remote/containers) was added in [#1583](https://github.com/JustFixNYC/tenants2/pull/1583).  The advantage of this approach is that you won't need to re-install all the dependencies locally, which can be a hassle and somewhat negates the value of using Docker in the first place.
 
+## Setup
+
 1. Install the [Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension.
 
 2. Follow the initial Docker setup outlined in the project's README; specifically, make sure you run `bash docker-update.sh` at least once, as VSCode will reuse the volumes that contain your node and python dependencies.
