@@ -35,3 +35,29 @@ docker-compose up app db
 ```
 
 Now you should see that, as you modify code in the dependency, the front-end will automatically re-bundle itself, and the behavior of the tenants2 front-end should change accordingly.
+
+
+### Setting up your local hosting environment to support both tenants2 sites
+
+The tenants2 codebase can serve two totally different websites— the JustFix.nyc tenant platform as well as NoRent.org (see [bottom of ReadMe](https://github.com/JustFixNYC/tenants2#user-content-norentorg-website) for more info). The following steps will walk you through setting up your local hosting environment so you can navigate between the two sites in your browser simultaneously while developing. 
+
+First, you're going to want to edit your `etc/hosts` file on your local machine. You can find specific instructions on that process in [this how-to guide](https://www.howtogeek.com/howto/27350/beginner-geek-how-to-edit-your-hosts-file/). Once you're in this file, you should see the line 
+```
+127.0.0.1     localhost
+```
+somewhere near the top. Below this line, add a new entry with the same IP address but a slightly different hostname— one that will help you differentiate one of the tenants2 sites from another. For example, you can add on:
+```
+127.0.0.1     localhost
+127.0.0.1     localhost.norent
+```
+
+Next, you're going to want to make sure you have two [Django site models](https://docs.djangoproject.com/en/3.0/ref/contrib/sites/#django.contrib.sites.models.Site) defined in your development instance of tenants2. The easiest way to do this is to log in to the Django database as an [admin user](https://github.com/JustFixNYC/tenants2#user-content-creating-an-admin-user) and go to the "Sites" view in the Admin Dashboard. From here, you can add new Sites entries, which will map hostnames to the name of the tenants2 Site you want to show at that hostname. You need to make sure that "Display Name" property contains `JUSTFIX` to show the JustFix.nyc Tenant Platform, and should contain `NORENT` to show the NoRent.org site. For this example, the Sites configuration looks like this: 
+```
+DOMAIN NAME          DISPLAY NAME
+
+localhost            JUSTFIX
+localhost.norent     NORENT
+```
+
+Once that's configured, you should now be able to view the JustFix.nyc Tenant Platform at http://localhost:8000/ and the NoRent.org site at http://localhost.norent:8000/.
+
