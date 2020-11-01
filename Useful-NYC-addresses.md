@@ -9,4 +9,5 @@ Note that as time passes, the nature of some of these addresses might change, e.
 | Not HPD registered, and possibly should be | 70 POILLON AVENUE, Staten Island |
 | NYCHA | 237 NASSAU STREET, Brooklyn |
 | [RAD-Converted NYCHA](http://www.motthavenherald.com/2018/11/22/nycha-no-more-betances-houses-officially-converted-to-rad-housing/) | 510 EAST 144 STREET, Bronx |
-| Mutual Housing Association / Community Land Trust building | 27 East Third Street, Manhattan |
+| Mutual Housing Association / Community Land Trust | 27 East Third Street, Manhattan |
+| Mitchell-Lama housing cooperative | 120 Alcott Place, Bronx |
