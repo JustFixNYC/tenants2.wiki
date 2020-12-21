@@ -16,7 +16,7 @@ The back-end attempts to be largely idiomatic Django code.  You'll want to make 
 
 Additionally, the back-end uses Python's optional type annotations and checks them via [Mypy][].
 
-### The JSX rendering service
+### Server-side rendering
 
 By and large, our codebase use Django's template engine very little.  Instead, as mentioned in [Architecture](Architecture), most user-facing view logic is actually done via a JSX rendering service: a separate NodeJS-based process that receives requests for pages to render, and returns the results.
 
