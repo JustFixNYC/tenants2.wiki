@@ -64,7 +64,9 @@ You can use the following `settings.json` as a template:
 
 # Option 2: remote container development
 
-Experimental support for VSCode's [remote container development](https://code.visualstudio.com/docs/remote/containers) was added in [#1583](https://github.com/JustFixNYC/tenants2/pull/1583).  The advantage of this approach is that you won't need to re-install all the dependencies locally, which can be a hassle and somewhat negates the value of using Docker in the first place.
+Experimental support for VSCode's [remote container development](https://code.visualstudio.com/docs/remote/containers) was added in [#1583](https://github.com/JustFixNYC/tenants2/pull/1583).  The advantage of this approach is that you won't need to re-install all the dependencies locally, which can be a hassle and somewhat negates the value of using Docker in the first place. It also automatically installs and configures all relevant VSCode extensions.
+
+That said, the main downside to this approach is that it can be less responsive than the traditional approach, depending on how fast your computer is.
 
 ## Setup
 
