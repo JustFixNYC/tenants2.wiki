@@ -4,6 +4,8 @@
 * [Architecture](Architecture) describes a very high-level overview
   of the architecutre of the platform.
 
+* [Development guide](Development-guide) dives deeper into the platform's implementation, offering developers a guide for contributing to it.
+
 * [Deployment](Deployment) explains the various deployments of
   the platform, and how to push a new deployment.
 
