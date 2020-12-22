@@ -41,7 +41,7 @@ Before continuing, please skim the [GraphQL section of the README][readme-graphq
 
 #### The `session` field
 
-Of special consideration is the server's `session` GraphQL field: *all* of this object's fields are automatically resolved and passed to the front-end on every React-driven server-side render, which can be convenient because it relieves the front-end of having to request such frequently-accessed information asynchronously.
+Of special consideration is the server's `session` GraphQL field: *all* of this object's fields are automatically resolved and passed to the front-end on every React-driven server-side render, which can be convenient because it relieves the front-end of having to request such frequently-accessed information asynchronously.  On the front-end, the contents of this session object can be retrieved via the [`AppContext`][] React context.
 
 Fields can be added to the `session` object via the schema registry's `register_session_info` decorator.
 
@@ -51,6 +51,7 @@ For additional optimization, you can also configure `autogen-config.toml` to onl
 
 Finally note that the GraphQL `session` field should not be confused with [Django's session framework][django-session], which is used to store data on the server-side and abstract the sending and receiving of cookies.  That said, the GraphQL `session` field is generally intended to contain data that is ultimately *derived* from the Django session, such as information about the currently logged-in user, hence the reuse of the name.
 
+[`AppContext`]: https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/app-context.tsx
 [`SessionFormMutation`]: https://github.com/JustFixNYC/tenants2/blob/master/project/util/session_mutation.py
 [`SessionUpdatingFormSubmitter`]: https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/forms/session-updating-form-submitter.tsx
 [django-session]: https://docs.djangoproject.com/en/2.2/topics/http/sessions/
@@ -63,11 +64,15 @@ This is essentially done by including the raw text of a form's GraphQL mutation 
 
 [GraphQL]: https://graphql.org/
 [Graphene-Django]: http://docs.graphene-python.org/projects/django/en/latest/
-[readme-graphql]: https://github.com/justFixNYC/tenants2#graphql
+[readme-graphql]: https://github.com/JustFixNYC/tenants2/blob/master/README.md#graphql
 [DRY]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
 [`LegacyFormSubmitter`]: https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/forms/legacy-form-submitter.tsx
 
 ### Celery
+
+Any long-running tasks that need to be executed by the server should use the Celery task queue.  For more details, see the [Celery section of the README][readme-celery].
+
+[readme-celery]: https://github.com/JustFixNYC/tenants2/blob/master/README.md#celery
 
 **TODO: finish this!**
 
