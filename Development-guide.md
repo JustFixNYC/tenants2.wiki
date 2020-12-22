@@ -30,6 +30,16 @@ The results returned by the JSX rendering service include details such as the HT
 
 [frontend/lambda/lambda.tsx]: https://github.com/JustFixNYC/tenants2/blob/master/frontend/lambda/lambda.tsx
 
+#### Non-web content
+
+The JSX rendering service doesn't solely render HTML pages that are intended to be viewed on the web; as it has evolved, it's been used to render other kinds of content intended for other media, such as:
+
+* HTML and plain-text emails (e.g. [#1616][])
+* PDFs (e.g. [#1536][])
+
+[#1616]: https://github.com/JustFixNYC/tenants2/pull/1616
+[#1536]: https://github.com/JustFixNYC/tenants2/pull/1536
+
 ### GraphQL
 
 The main place our codebase diverges from idiomatic Django is with respect to the way the
