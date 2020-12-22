@@ -55,7 +55,7 @@ Finally note that the GraphQL `session` field should not be confused with [Djang
 [`SessionUpdatingFormSubmitter`]: https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/forms/session-updating-form-submitter.tsx
 [django-session]: https://docs.djangoproject.com/en/2.2/topics/http/sessions/
 
-#### Legacy form submissions
+#### Legacy form submission
 
 Because progressive enhancement is a core principle of the platform's design, we've devised a way to convert GraphQL mutations into traditional form-based HTTP POST requests that can be made by browsers without JavaScript enabled.
 
