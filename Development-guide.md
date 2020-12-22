@@ -35,7 +35,14 @@ The results returned by the JSX rendering service include details such as the HT
 The main place our codebase diverges from idiomatic Django is with respect to the way the
 front-end communicates with the back-end.
 
-**TODO: finish this!**
+Instead of a traditional REST API, the front-end communicates with the back-end via [GraphQL][].  We use [Graphene-Django][] to accomplish this.  However, we've also added a few abstractions to make things more [DRY][].
+
+For more details, see the [GraphQL section of the README][readme-graphql].
+
+[GraphQL]: https://graphql.org/
+[Graphene-Django]: http://docs.graphene-python.org/projects/django/en/latest/
+[readme-graphql]: https://github.com/justFixNYC/tenants2#graphql
+[DRY]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
 
 ### Celery
 
