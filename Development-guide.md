@@ -56,6 +56,16 @@ Finally note that the GraphQL `session` field should not be confused with [Djang
 [`SessionUpdatingFormSubmitter`]: https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/forms/session-updating-form-submitter.tsx
 [django-session]: https://docs.djangoproject.com/en/2.2/topics/http/sessions/
 
+#### Multi-pass server-side rendering
+
+If a page that's rendered on the server-side needs to make a GraphQL query, the JSX renderer will return a partial response with the content of the GraphQL query that needs to be executed in order for the full response to be generated.  The Django server will then see the GraphQL query, execute it, and pass the results to the JSX renderer again, hopefully receiving a full response this time.
+
+This "multi-pass rendering" allows the full page to be rendered on the server and delivered to the browser without any spinners, throbbers, or skeletons in it.
+
+All this is usually done automatically via the [`QueryLoader`][] component on the client-side.
+
+[`QueryLoader`]: https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/networking/query-loader.tsx
+
 #### Legacy form submission
 
 Because progressive enhancement is a core principle of the platform's design, we've devised a way to convert GraphQL mutations into traditional form-based HTTP POST requests that can be made by browsers without JavaScript enabled.
