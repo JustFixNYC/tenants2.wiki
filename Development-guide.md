@@ -76,11 +76,25 @@ All this is usually done automatically via the [`QueryLoader`][] component on th
 
 [`QueryLoader`]: https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/networking/query-loader.tsx
 
+#### Form mutations
+
+We have our own version of Graphene-Django's `DjangoFormMutation` class that is adapted to our particular needs (such as, for example, adding support for Django Formsets).  This class makes it easier to reuse existing Django `Form` classes in the context of GraphQL mutations; all form validation errors are automatically converted into a valid GraphQL response as needed, and displayed as errors by our front-end form classes.
+
+Using `DjangoFormMutation`, or some subclass thereof, is the preferred way of creating mutations in the tenant platform, since they will automatically work in the context of progressive enhancement (see below for details on how this is done).
+
+For details on our version of `DjangoFormMutation`, see [project/util/django_graphql_forms.py][].
+
+The best way to see form mutations in action is by looking at existing code that uses them; in particular, see the contents of any `schema.py` file in the repository for the back-end implementations, and search for the use of the `SessionUpdatingFormSubmitter` React component for their front-end analogues.
+
+[project/util/django_graphql_forms.py]: https://github.com/JustFixNYC/tenants2/blob/master/project/util/django_graphql_forms.py
+
 #### Legacy form submission
 
 Because progressive enhancement is a core principle of the platform's design, we've devised a way to convert GraphQL mutations into traditional form-based HTTP POST requests that can be made by browsers without JavaScript enabled.
 
-This is essentially done by including the raw text of a form's GraphQL mutation as an `<input type="hidden">` element in the form.  When the server receives a POST request with this hidden input, it will execute the mutation wrapped within it, translating all the other form inputs into arguments for the GraphQL mutation. It will then include he results of this mutation along to the JSX rendering service, which can process it however it likes.  Typically this is all done automatically via the [`LegacyFormSubmitter`][] component on the front-end.
+This is essentially done by including the raw text of a form's GraphQL mutation as an `<input type="hidden">` element in the form.  When the server receives a POST request with this hidden input, it will execute the mutation wrapped within it, translating all the other form inputs into arguments for the GraphQL mutation (for example, an `<input type="checkbox">` is converted into a GraphQL boolean argument). The server will then pass the results of this mutation along to the JSX rendering service, which can process it however it likes.  Typically this is all done automatically via the [`LegacyFormSubmitter`][] component on the front-end.
+
+It should be noted, however, that because every user-facing form that is backed by a GraphQL mutation must also be accessible via this legacy mechanism, the arguments for the GraphQL mutations themselves can become very constrained, since every argument ultimately needs to be able to be converted from a standard HTML form element.
 
 [GraphQL]: https://graphql.org/
 [Graphene-Django]: http://docs.graphene-python.org/projects/django/en/latest/
