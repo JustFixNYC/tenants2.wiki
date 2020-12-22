@@ -83,8 +83,5 @@ This is essentially done by including the raw text of a form's GraphQL mutation 
 Any long-running tasks that need to be executed by the server should use the Celery task queue.  For more details, see the [Celery section of the README][readme-celery].
 
 [readme-celery]: https://github.com/JustFixNYC/tenants2/blob/master/README.md#celery
-
-**TODO: finish this!**
-
 [Django]: https://docs.djangoproject.com/en/
 [Mypy]: https://mypy.readthedocs.io/en/stable/
