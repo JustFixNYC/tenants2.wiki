@@ -10,6 +10,11 @@ Before reading this, please make sure you've read [Core principles](Core-princip
 
 The Tenant Platform's codebase consists primarily of its Django-based Python back-end, its React-based TypeScript front-end, and various layers of "glue" that tie the two together.
 
+At the time of this writing, the Tenant Platform serves the following sites:
+
+* [app.justfix.nyc](https://app.justfix.nyc)
+* [norent.org](https://norent.org)
+
 ## The back-end
 
 The back-end attempts to be largely idiomatic Django code.  You'll want to make sure you have gone through, at the very least, the official Django tutorial (part of the [Django documentation][django]) before embarking on any adventures there.
@@ -24,7 +29,7 @@ On the Django side, this rendering service is invoked a view called `react_rende
 
 The JSX rendering service itself is implemented in [frontend/lambda/lambda.tsx][].
 
-When invoked, the JSX rendering service is passed a blob of contextual information about the kind of view it's being asked to render, such as what URL needs to be rendered, who is currently logged-in, how the server is configured, and so on. For more details on this information, see the type definitions for `AppProps` defined in [frontend/lib/app.tsx](https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/app.tsx).
+When invoked, the JSX rendering service is passed a blob of contextual information about the kind of view it's being asked to render, such as what site and URL path needs to be rendered, who is currently logged-in, how the server is configured, and so on. For more details on this information, see the type definitions for `AppProps` defined in [frontend/lib/app.tsx](https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/app.tsx).
 
 The results returned by the JSX rendering service include details such as the HTTP status code that should be returned, the HTML that was rendered, any extra HTTP headers to be included in the response, and so forth.  The full specification is documented in the `LambdaResponse` type defined in [frontend/lambda/lambda.tsx][].
 
@@ -105,6 +110,52 @@ It should be noted, however, that because every user-facing form that is backed 
 ### Celery
 
 Any long-running tasks that need to be executed by the server should use the Celery task queue.  For more details, see the [Celery section of the README][readme-celery].
+
+## The front-end
+
+The front-end is a bespoke combination of React and a variety of third-party libraries. Prominent among them are:
+
+* [React Router](https://reactrouter.com/), used to manage the different URL routes of the site.
+
+* [react-helmet-async](https://github.com/staylor/react-helmet-async#readme), a fork of [React Helmet](https://github.com/nfl/react-helmet#readme) that is used to manage changes to the document head.
+
+* [Loadable Components](https://loadable-components.com/), used to lazy-load different parts of the site on-demand while ensuring that pages generated on the server-side are fully rendered.
+
+* [LinguiJS](https://lingui.js.org/), used for internationalization.
+
+Most source code for the front-end is located in the [frontend](https://github.com/JustFixNYC/tenants2/tree/master/frontend) directory.
+
+The entrypoint for the front-end is in [frontend/lib/main.ts](https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/main.ts).
+
+### Static assets
+
+With few exceptions, most static assets are ultimately managed via Django's static file system, and depending on configuration are hosted by the server or a CDN upon deployment.  The URL to the root of these files is passed to the front-end by the server, allowing the front-end to generate URLs to assets.
+
+#### Images
+
+SVG files are usually inlined into our main code bundle via ES module imports.
+
+Other images are directly referenced via URLs to static assets.  See [frontend/lib/ui/static-image.tsx](https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/ui/static-image.tsx) for an example of this.
+
+#### TypeScript and JavaScript
+
+With a few minor exceptions, TypeScript/JavaScript is automatically transpiled by Babel and bundled by Webpack, including code splitting.
+
+#### SCSS
+
+SCSS is in [frontend/sass](https://github.com/JustFixNYC/tenants2/blob/master/frontend/sass) and compiled directly to a single CSS file on a per-site basis.  At present it uses [Bulma](https://bulma.io/) as its foundation.
+
+#### Message catalogs
+
+To complement our code-splitting, we have created a bespoke system to split our internationalization message catalogs into multiple files, allowing page weight to be minimized.  See [#1407](https://github.com/JustFixNYC/tenants2/pull/1407) for more details.
+
+### Routing
+
+React Router doesn't provide any out-of-the-box functionality for defining the high level routing structure of a site. This makes it difficult to, for example, link to different parts of the site in a DRY way, or create a list of all the routes on a site. It also makes it difficult to tell whether a URL path is valid without doing a full render.
+
+To ameliorate this, we created our own bespoke concept of "route information", called `RouteInfo`, a vanilla JS structure which has no third-party dependencies.  This lightweight structure allows us to have strong, type-safe references to site routes while minimizing page weight.  This structure is defined and documented in [frontend/lib/util/route-util.ts](https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/util/route-util.ts).
+
+Different parts of the site are contained in different directories; in general, if a part of the site defines routes, it will contain a `route-info.ts` file that exports route information, and a `routes.tsx` file alongside it that defines the actual React Router component(s) that provide the implementation for those routes.
 
 [readme-celery]: https://github.com/JustFixNYC/tenants2/blob/master/README.md#celery
 [Django]: https://docs.djangoproject.com/en/
