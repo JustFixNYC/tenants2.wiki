@@ -11,3 +11,4 @@ Note that as time passes, the nature of some of these addresses might change, e.
 | [RAD-Converted NYCHA](http://www.motthavenherald.com/2018/11/22/nycha-no-more-betances-houses-officially-converted-to-rad-housing/) | 510 EAST 144 STREET, Bronx |
 | Mutual Housing Association / Community Land Trust | 27 East Third Street, Manhattan |
 | Mitchell-Lama housing cooperative | 120 Alcott Place, Bronx |
+| Covered by Right to Counsel (RTC) legislation as of late 2020 / early 2021 | 3150 Rochambeau Avenue, Bronx |
