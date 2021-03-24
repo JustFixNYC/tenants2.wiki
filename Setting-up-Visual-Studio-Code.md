@@ -74,7 +74,7 @@ That said, the main downside to this approach is that it can be less responsive 
 
 2. Follow the initial Docker setup outlined in the project's README; specifically, make sure you run `bash docker-update.sh` at least once, as VSCode will reuse the volumes that contain your node and python dependencies.
 
-3. When you open the project's folder in VSCode, you should get a notification suggesting you open the project using remote container development. You can follow this suggestion by choosing the "Reopen in Container" button, or if you don't see it, run the "Remote Containers: Rebuild and Reopen in Container" command.
+3. When you open the project's folder in VSCode, you should get a notification suggesting you open the project using remote container development. You can follow this suggestion by choosing the "Reopen in Container" button, or if you don't see it, run the "Remote Containers: Rebuild and Reopen in Container" command. Make sure you see "Dev Container: Justfix.nyc" at the bottom of your VSCode window at all times while developing. If you don't, you may run into weird issues.
 
 ## Notes
 
