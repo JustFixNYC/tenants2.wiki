@@ -1,5 +1,19 @@
 This wiki page contains tips for developers that are outside of the scope of the project README.
 
+## Running back-end tests
+
+When you run back-end (python) tests, consider passing the name of the test file/directory to run and/or use the `-k` option to narrow down the number of tests you run.
+
+Also consider passing the `--reuse-db` option, which can shed a few (or even several) seconds off test runs.  It won't do anything at first, but subsequent test runs will be very fast.  You just don't want to use it if you've just added a migration (or just done a `git pull` that includes a migration).
+
+Here's an example that includes all the above suggestions:
+
+```
+pytest onboarding/tests/test_forms.py -k step_4 --reuse-db
+```
+
+This will run only tests that contain `step_4` in their name, in a specific test file.
+
 ## Using yarn link
 
 Some of tenants2's dependencies are taken from our monorepo, [justfix-ts](https://github.com/JustFixNYC/justfix-ts). It may sometimes be preferable to develop those dependencies in concert with tenants2, e.g. so that you can make a change in a dependency and instantly see how it changes the behavior of tenants2, without needing to re-publish anything or update any `package.json` files.
