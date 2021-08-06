@@ -1,20 +1,20 @@
 # FAQ
 ## 1. What's the deal with `manage.py`? And we also talk about `django-admin`, what's that?
     
-    `Manage.py` and `django-admin` are two different ways of running a 
-    bunch of different commands.
-    `Manage.py` is easier, and you can use it like:
-    ```
-    docker-compose run app python manage.py <command> [options]
-    ```
-    `django-admin` is a command line tool, not to be confused with the 
-    django admin page (`django.contrib.admin` app), which is only
-    available to logged-in superusers (i.e. our staff).
+`Manage.py` and `django-admin` are two different ways of running a 
+bunch of different commands.
+`Manage.py` is easier, and you can use it like:
+```
+docker-compose run app python manage.py <command> [options]
+```
+`django-admin` is a command line tool, not to be confused with the 
+django admin page (`django.contrib.admin` app), which is only
+available to logged-in superusers (i.e. our staff).
 
 ## 2. COOL MANAGE.PY COMMANDS
-    * `Dbshell`: this lets you run arbitrary SQL commands on your local 
-        database. Helpful for testing database migrations.
-        e.g.
+* `Dbshell`: this lets you run arbitrary SQL commands on your local 
+    database. Helpful for testing database migrations.
+    e.g.
         ```
         $ docker-compose run app python manage.py dbshell
         justfix=# select lease_type, user_id from onboarding_onboardinginfo;
