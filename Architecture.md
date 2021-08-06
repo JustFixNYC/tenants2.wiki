@@ -35,7 +35,9 @@ The architecture consists of the following parts:
 * The **Django server** responds to all requests from the user's
   browser. We use a wide variety of Django's features, relying
   heavily on its model and form validation frameworks, as well
-  as its administrative user interface.
+  as its administrative user interface. For an explanation of 
+  Django features frequently used by our developers and general
+  Django FAQ, go to [our Django guide]().
 
 * The **JSX rendering service**, sometimes called "lambda", is
   responsible for rendering the user's intial page content (this
