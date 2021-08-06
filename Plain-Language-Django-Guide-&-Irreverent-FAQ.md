@@ -29,15 +29,19 @@ available to logged-in superusers (i.e. our staff).
 
 * `Makemigrations`: This creates all the new db migrations that result from changes you’ve made to django models and stuff
 
-* `Migrate`: Apply all unapplied migrations to your local db
-        Like if you want to change all the users with housing type “old type” to housing type “new type”, that’s a migration.
+* `Migrate`: Apply all unapplied migrations to your local db. Like if you want to change all the users with housing type “old type” to housing type “new type”, that’s a migration.
 
 * `Shell`: Don’t confuse it with `dbshell`. This just opens a python interpreter, but by doing it this way, you can import things from other parts of your app and play with them.
 
 * `Test`
-        We only have 10 tests that django knows about. You probably want
-        ```docker-compose run app pytest``
-        ```docker-compose run app yarn test```
+    We only have 10 tests that django knows about. You probably want
+    ```
+    docker-compose run app pytest
+    ```
+    or
+    ```
+    docker-compose run app yarn test
+    ```
 
 * `Runserver`
         This is what `docker-compose up` eventually runs under the hood to start the app.
