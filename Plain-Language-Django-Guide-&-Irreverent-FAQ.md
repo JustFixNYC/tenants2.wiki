@@ -1,13 +1,13 @@
 # FAQ
 ## 1. What's the deal with `manage.py`? And we also talk about `django-admin`, what's that?
     
-`Manage.py` and `django-admin` are two different ways of running a 
+* `Manage.py` and `django-admin` are two different ways of running a 
 bunch of different commands.
-`Manage.py` is easier, and you can use it like:
+* `Manage.py` is easier, and you can use it like:
 ```
 docker-compose run app python manage.py <command> [options]
 ```
-`django-admin` is a command line tool, not to be confused with the 
+* `django-admin` is a command line tool, not to be confused with the 
 django admin page (`django.contrib.admin` app), which is only
 available to logged-in superusers (i.e. our staff).
 
