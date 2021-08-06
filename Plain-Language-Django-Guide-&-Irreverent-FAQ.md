@@ -25,61 +25,62 @@ available to logged-in superusers (i.e. our staff).
    (2 rows)
    ```
 
-    * `Makemessages`: this is used by `dcra yarn django:makemessages` for extracting messages for localization into all the `messages.po` files
+* `Makemessages`: this is used by `dcra yarn django:makemessages` for extracting messages for localization into all the `messages.po` files
 
-    * `Makemigrations`: This creates all the new db migrations that result from changes you’ve made to django models and stuff
+* `Makemigrations`: This creates all the new db migrations that result from changes you’ve made to django models and stuff
 
-    * `Migrate`: Apply all unapplied migrations to your local db
+* `Migrate`: Apply all unapplied migrations to your local db
         Like if you want to change all the users with housing type “old type” to housing type “new type”, that’s a migration.
 
-    * `Shell`: Don’t confuse it with `dbshell`. This just opens a python interpreter, but by doing it this way, you can import things from other parts of your app and play with them.
+* `Shell`: Don’t confuse it with `dbshell`. This just opens a python interpreter, but by doing it this way, you can import things from other parts of your app and play with them.
 
-    * `Test`
+* `Test`
         We only have 10 tests that django knows about. You probably want
         ```docker-compose run app pytest``
         ```docker-compose run app yarn test```
 
-    * `Runserver`
+* `Runserver`
         This is what `docker-compose up` eventually runs under the hood to start the app.
 
 ## 3. What's the difference between apps and projects?
         
-    `App name` is `the basename of the package containing your modules`.
-    We have lots of apps: onboarding, hpaction, issues, loc, norent, nycdb, nycha, nycx - some of them correspond to what we’d call an ‘app’ in normal parlance in terms of something users interact with but many don’t and are just package names.
-    Just in case you weren’t confused enough, check the “projects vs apps” description [here](https://docs.djangoproject.com/en/3.2/intro/tutorial01/#creating-the-polls-app)
+* `App name` is `the basename of the package containing your modules`.
+* We have lots of apps: onboarding, hpaction, issues, loc, norent, nycdb, nycha, nycx - some of them correspond to what we’d call an ‘app’ in normal parlance in terms of something users interact with but many don’t and are just package names.
+* Just in case you weren’t confused enough, check the “projects vs apps” description [here](https://docs.djangoproject.com/en/3.2/intro/tutorial01/#creating-the-polls-app)
 
 ## 4. What's `settings.py`?
     
-    `Settings.py` is what configures a bunch of stuff so when you run things like `manage.py dbshell`, it knows what kind of db it is and whether to run `mysql` or `postgresql`, etc.  We use Postgres. I haven’t had to change this stuff much yet.
+* `Settings.py` is what configures a bunch of stuff so when you run things like `manage.py dbshell`, it knows what kind of db it is and whether to run `mysql` or `postgresql`, etc.  We use Postgres. I haven’t had to change this stuff much yet.
 
 ## 5. How do you do routing?
 
-    If you wanna deal with routing, you need a url conf (url config). In tenants2, each of our apps (like `evictionfree` or `docusign` or `hpaction` has its own `urls.py` file.
+* If you wanna deal with routing, you need a url conf (url config). In tenants2, each of our apps (like `evictionfree` or `docusign` or `hpaction` has its own `urls.py` file.
 
 ## 6. Models!
 
-    Django models are what defines the data you store. The [tutorial](https://docs.djangoproject.com/en/3.2/intro/tutorial02/#creating-models)’s description of how models relate to python classes and database column names is actually pretty good. 
+* Django models are what defines the data you store. The [tutorial](https://docs.djangoproject.com/en/3.2/intro/tutorial02/#creating-models)’s description of how models relate to python classes and database column names is actually pretty good. 
 
-    Changing the model tells Django to change the database schema and the Python API for accessing data, and also to create a record of the change (that’s a migration file, which is really just instructions on how to create SQL commands to apply to the DB).
+* Changing the model tells Django to change the database schema and the Python API for accessing data, and also to create a record of the change (that’s a migration file, which is really just instructions on how to create SQL commands to apply to the DB).
 
-    Django will realize when it has to make a new migration and let you know, but then there’s two more steps before it’s applied to the db:
+* Django will realize when it has to make a new migration and let you know, but then there’s two more steps before it’s applied to the db:
     * Makemigrations
     * Migrate
 
 # 6. Django admin
 
-    * One of the biggest reasons we use django is because of the free UI it provides for changing data: the admin site.
-    * To create a user who can log into the admin site, run `python manage.py createsuperuser`. You’ll need a username, email and password. Be sure to note these down in a password manager.
-        * Most users in our db have autogenerated usernames, so admin accounts are partially distinguished by their human-readable usernames.
-    * You can access the admin dashboard at `localhost:8000/admin`.
-    * To change the editable fields on the admin dashboard, check out the admin_views.py files.
+* One of the biggest reasons we use django is because of the free UI it provides for changing data: the admin site.
+* To create a user who can log into the admin site, run `python manage.py createsuperuser`. You’ll need a username, email and password. Be sure to note these down in a password manager.
+    * Most users in our db have autogenerated usernames, so admin accounts are partially distinguished by their human-readable usernames.
+* You can access the admin dashboard at `localhost:8000/admin`.
+* To change the editable fields on the admin dashboard, check out the admin_views.py files.
 
 # 7. Site models
 
-    We use an optional part of Django called the ‘sites’ framework. It allows you to power multiple sites (in our case, app.justfix.nyc, NoRent, and evictionfreeny.org) with one Django installation.
-    This means you’ll use the same database for both sites. BUT you can filter database queries to only look for records associated with one site, so your queries don’t start taking forever with multiple sites.
+* We use an optional part of Django called the ‘sites’ framework. It allows you to power multiple sites (in our case, app.justfix.nyc, NoRent, and evictionfreeny.org) with one Django installation.
 
-    * To add a new site, check out site-choices.json, the SITE_CHOICES object, and project/util/site_util.py.
+* This means you’ll use the same database for both sites. BUT you can filter database queries to only look for records associated with one site, so your queries don’t start taking forever with multiple sites.
+
+* To add a new site, check out site-choices.json, the SITE_CHOICES object, and project/util/site_util.py.
 
 
 
