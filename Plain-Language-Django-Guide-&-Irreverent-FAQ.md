@@ -15,15 +15,15 @@ available to logged-in superusers (i.e. our staff).
 * `Dbshell`: this lets you run arbitrary SQL commands on your local 
     database. Helpful for testing database migrations.
     e.g.
-        ```
-        $ docker-compose run app python manage.py dbshell
-        justfix=# select lease_type, user_id from onboarding_onboardinginfo;
-            lease_type     |    user_id
-        ---------------------------------
-        MARKET_RATE        |      1
-        RENT_STABILIZED    |      2
-        (2 rows)
-        ```
+   ```
+   $ docker-compose run app python manage.py dbshell
+   justfix=# select lease_type, user_id from onboarding_onboardinginfo;
+   lease_type     |    user_id
+   ---------------------------------
+   MARKET_RATE        |      1
+   RENT_STABILIZED    |      2
+   (2 rows)
+   ```
 
     * `Makemessages`: this is used by `dcra yarn django:makemessages` for extracting messages for localization into all the `messages.po` files
 
