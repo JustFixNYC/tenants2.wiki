@@ -1,4 +1,4 @@
-Preface
+# FAQ
 1. What's the deal with `manage.py`? And we also talk about `django-admin`, what's that?
 `Manage.py` and `django-admin` are two different ways of running a bunch of different commands.
 `Manage.py` is easier, and you can use it like:
