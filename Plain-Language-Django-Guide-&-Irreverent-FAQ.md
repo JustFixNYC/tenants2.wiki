@@ -44,9 +44,9 @@
 
 3. What's the difference between apps and projects?
         
-       `App name` is `the basename of the package containing your modules`.
-        We have lots of apps: onboarding, hpaction, issues, loc, norent, nycdb, nycha, nycx - some of them correspond to what we’d call an ‘app’ in normal parlance in terms of something users interact with but many don’t and are just package names.
-        Just in case you weren’t confused enough, check the “projects vs apps” description [here](https://docs.djangoproject.com/en/3.2/intro/tutorial01/#creating-the-polls-app)
+    `App name` is `the basename of the package containing your modules`.
+    We have lots of apps: onboarding, hpaction, issues, loc, norent, nycdb, nycha, nycx - some of them correspond to what we’d call an ‘app’ in normal parlance in terms of something users interact with but many don’t and are just package names.
+    Just in case you weren’t confused enough, check the “projects vs apps” description [here](https://docs.djangoproject.com/en/3.2/intro/tutorial01/#creating-the-polls-app)
 
 4. What's `settings.py`?
     
