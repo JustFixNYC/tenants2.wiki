@@ -149,6 +149,8 @@ With a few minor exceptions, TypeScript/JavaScript is automatically transpiled b
 
 SCSS is in [frontend/sass](https://github.com/JustFixNYC/tenants2/blob/master/frontend/sass) and compiled directly to a single CSS file on a per-site basis.  At present it uses [Bulma](https://bulma.io/) as its foundation.
 
+While we don't currently adhere to a particular philosophy such as BEM or Atomic CSS, we do have one convention: we try to prefix any new CSS classes we add with `jf-` (for JustFix).  This makes it easier for us to figure out, at a glance, what CSS classes are "first-party" ones that we control, versus "third-party" ones provided by Bulma.
+
 #### Message catalogs
 
 To complement our code-splitting, we have created a bespoke system to split our internationalization message catalogs into multiple files, allowing page weight to be minimized.  See [#1407](https://github.com/JustFixNYC/tenants2/pull/1407) for more details.
