@@ -139,6 +139,8 @@ SVG files are usually inlined into our main code bundle via ES module imports.
 
 Other images are directly referenced via URLs to static assets.  See [frontend/lib/ui/static-image.tsx](https://github.com/JustFixNYC/tenants2/blob/master/frontend/lib/ui/static-image.tsx) for an example of this.
 
+Note that this distinction between inlined and referenced images can be confusing. For a more detailed explanation, see [#1065](https://github.com/JustFixNYC/tenants2/issues/1065).
+
 #### TypeScript and JavaScript
 
 With a few minor exceptions, TypeScript/JavaScript is automatically transpiled by Babel and bundled by Webpack, including code splitting.
