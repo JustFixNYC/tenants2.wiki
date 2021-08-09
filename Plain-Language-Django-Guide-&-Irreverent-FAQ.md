@@ -70,7 +70,7 @@ available to logged-in superusers (i.e. our staff).
     * Makemigrations
     * Migrate
 
-# 6. Django admin
+## 7. Django admin
 
 * One of the biggest reasons we use django is because of the free UI it provides for changing data: the admin site.
 * To create a user who can log into the admin site, run `python manage.py createsuperuser`. You’ll need a username, email and password. Be sure to note these down in a password manager.
@@ -78,7 +78,7 @@ available to logged-in superusers (i.e. our staff).
 * You can access the admin dashboard at `localhost:8000/admin`.
 * To change the editable fields on the admin dashboard, check out the admin_views.py files.
 
-# 7. Site models
+## 8. Site models
 
 * We use an optional part of Django called the ‘sites’ framework. It allows you to power multiple sites (in our case, app.justfix.nyc, NoRent, and evictionfreeny.org) with one Django installation.
 
