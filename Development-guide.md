@@ -19,6 +19,8 @@ At the time of this writing, the Tenant Platform serves the following sites:
 
 The back-end attempts to be largely idiomatic Django code.  You'll want to make sure you have gone through, at the very least, the official Django tutorial (part of the [Django documentation][django]) before embarking on any adventures there.
 
+You can also check out the [Plain Language Django Guide](https://github.com/JustFixNYC/tenants2/wiki/Plain-Language-Django-Guide-&-Irreverent-FAQ) for some more tenants2-specific tips and tricks.
+
 Additionally, the back-end uses Python's optional type annotations and checks them via [Mypy][].
 
 ### Server-side rendering
