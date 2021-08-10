@@ -1,5 +1,6 @@
 # FAQ
-## 1. What's the deal with `manage.py`? And we also talk about `django-admin`, what's that?
+
+## What's the deal with `manage.py`? And we also talk about `django-admin`, what's that?
     
 * `Manage.py` and `django-admin` are two different ways of running a 
 bunch of different commands.
@@ -11,7 +12,8 @@ docker-compose run app python manage.py <command> [options]
 django admin page (`django.contrib.admin` app), which is only
 available to logged-in superusers (i.e. our staff).
 
-## 2. COOL MANAGE.PY COMMANDS
+## COOL MANAGE.PY COMMANDS
+
 * `Dbshell`: this lets you run arbitrary SQL commands on your local 
     database. Helpful for testing database migrations.
     e.g.
@@ -46,21 +48,29 @@ available to logged-in superusers (i.e. our staff).
 * `Runserver`
         This is what `docker-compose up` eventually runs under the hood to start the app.
 
-## 3. What's the difference between apps and projects?
+## SCHEDULED MANAGE.PY COMMANDS
+
+Note that a bunch of manage.py commands are actually intended to be run regularly by some kind of scheduler.
+
+An example of such a built-in management command is [`clearsessions`](https://docs.djangoproject.com/en/3.2/ref/django-admin/#clearsessions), which clears expired sessions from the database. Atul didn't even know this one existed until he noticed that the database was using up a lot of space and he wondered where all of it was going! 😅
+
+At the time of this writing (August 2021), we use [Heroku Scheduler](https://devcenter.heroku.com/articles/scheduler) to schedule these tasks. Check its configuration on Heroku to see a full list of what's currently scheduled.
+
+## What's the difference between apps and projects?
         
 * `App name` is `the basename of the package containing your modules`.
 * We have lots of apps: onboarding, hpaction, issues, loc, norent, nycdb, nycha, nycx - some of them correspond to what we’d call an ‘app’ in normal parlance in terms of something users interact with but many don’t and are just package names.
 * Just in case you weren’t confused enough, check the “projects vs apps” description [here](https://docs.djangoproject.com/en/3.2/intro/tutorial01/#creating-the-polls-app)
 
-## 4. What's `settings.py`?
+## What's `settings.py`?
     
 * `Settings.py` is what configures a bunch of stuff so when you run things like `manage.py dbshell`, it knows what kind of db it is and whether to run `mysql` or `postgresql`, etc.  We use Postgres. I haven’t had to change this stuff much yet.
 
-## 5. How do you do routing?
+## How do you do routing?
 
 * If you wanna deal with routing, you need a url conf (url config). In tenants2, each of our apps (like `evictionfree` or `docusign` or `hpaction` has its own `urls.py` file.
 
-## 6. Models!
+## Models!
 
 * Django models are what defines the data you store. The [tutorial](https://docs.djangoproject.com/en/3.2/intro/tutorial02/#creating-models)’s description of how models relate to python classes and database column names is actually pretty good. 
 
@@ -70,7 +80,7 @@ available to logged-in superusers (i.e. our staff).
     * Makemigrations
     * Migrate
 
-## 7. Django admin
+## Django admin
 
 * One of the biggest reasons we use django is because of the free UI it provides for changing data: the admin site.
 * To create a user who can log into the admin site, run `python manage.py createsuperuser`. You’ll need a username, email and password. Be sure to note these down in a password manager.
@@ -78,7 +88,7 @@ available to logged-in superusers (i.e. our staff).
 * You can access the admin dashboard at `localhost:8000/admin`.
 * To change the editable fields on the admin dashboard, check out the admin_views.py files.
 
-## 8. Site models
+## Site models
 
 * We use an optional part of Django called the ‘sites’ framework. It allows you to power multiple sites (in our case, app.justfix.nyc, NoRent, and evictionfreeny.org) with one Django installation.
 
