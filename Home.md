@@ -6,6 +6,8 @@
 
 * [Development guide](Development-guide) dives deeper into the platform's implementation, offering developers a guide for contributing to it.
 
+* [Localization with Crowdin](Localization-with-Crowdin) is a guide to Localizing content via our preferred platform of choice.
+
 * [Deployment](Deployment) explains the various deployments of
   the platform, and how to push a new deployment.
 
