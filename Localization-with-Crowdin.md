@@ -8,15 +8,15 @@ Our localization workflow currently has the following rough outline:
 
 1. If we're augmenting existing functionality that needs to be deployed and translated ASAP, we build-in internationalization from the outset (that is, we use `gettext` in Python code and/or Lingui's various React macros/components in the frontend).
 
-  On the other hand, if we are building new functionality whose strings aren't yet ready to be translated (perhaps because they are not yet vetted by a content team), we _don't_ build-in internationalization from the outset. This is because whenever we merge anything into the main branch, any new strings will immediately show up in Crowdin as being ready for translation--but we don't want translators needlessly translating strings that might soon be replaced. For more details on how best to internationalize the new functionality, see the section on internationalizing existing code below.
+    On the other hand, if we are building new functionality whose strings aren't yet ready to be translated (perhaps because they are not yet vetted by a content team), we _don't_ build-in internationalization from the outset. This is because whenever we merge anything into the main branch, any new strings will immediately show up in Crowdin as being ready for translation--but we don't want translators needlessly translating strings that might soon be replaced. For more details on how best to internationalize the new functionality, see the section on internationalizing existing code below.
 
 2. Once strings ready for translation are internationalized and merged into the main branch, they will show up in Crowdin for translation.
 
-  During this interim period, in which the main branch contains untranslated strings, try not to push the main branch to production--or if you do, then do so with the understanding that some strings will appear only in English, even if the user is on a different language.
+    During this interim period, in which the main branch contains untranslated strings, try not to push the main branch to production--or if you do, then do so with the understanding that some strings will appear only in English, even if the user is on a different language.
 
-  Once the strings are translated, Crowdin will automatically create a PR containing the new translations. The PR will be called "New Crowdin updates". Squash-merge this PR into the main branch and then 
+    Once the strings are translated, Crowdin will automatically create a PR containing the new translations. The PR will be called "New Crowdin updates". Squash-merge this PR into the main branch and then 
 
-  In some situations, this PR will have merge conflicts with the main branch, but we can resolve them by simply replacing the main branch's translations with the ones in Crowdin's PR (in this sense we always assume Crowdin has the "right" translations). A Python script to automate this process is in [#1724][].
+    In some situations, this PR will have merge conflicts with the main branch, but we can resolve them by simply replacing the main branch's translations with the ones in Crowdin's PR (in this sense we always assume Crowdin has the "right" translations). A Python script to automate this process is in [#1724][].
 
 3. Once the translations are merged into the main branch, you can push it to production.
 
