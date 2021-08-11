@@ -17,3 +17,5 @@ With that said, here are some of the notable pull requests:
 * [Add optional Celery integration. (#814)](https://github.com/JustFixNYC/tenants2/pull/814) This is architecturally significant.
 
 * [Add Lingui support, take 2. (#1376)](https://github.com/JustFixNYC/tenants2/pull/1376) This introduced Lingui, our internationalization framework, into the codebase. It also illustrates how we used a new `ENABLE_WIP_LOCALES` environment variable to make it possible for us to work on our in-progress Spanish localization without subjecting our users to it.
+
+* [Add EFNY admin data downloads. (#1913)](https://github.com/JustFixNYC/tenants2/pull/1913) Sometimes we need to provide data downloads for our partners in CSV and/or JSON format. Here's an example of how to do that.
