@@ -16,6 +16,8 @@
 
 * [PRs of note](PRs-of-note) mentions some notable pull requests that are useful learning opportunities.
 
+* [Annoyingly difficult things](Annoyingly-difficult-things) documents some things that are annoyingly difficult to do in the Tenant Platform, particularly compared to other JustFix codebases.
+
 * [Development tips](Development-tips) contains various advice that
   is out of the scope of the project README.
 
