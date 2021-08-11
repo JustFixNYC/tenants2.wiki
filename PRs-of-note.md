@@ -1,0 +1,17 @@
+There are a number of pull requests in the Tenant Platform repository that are particularly valuable to know about, either because they illustrate a common kind of task or feature, or because they changed the architecture in a significant way, or something else.
+
+Note that it's impossible to list _all_ notable pull requests here--in some sense, almost all PRs are potentially notable, given the right context. Fortunately, our engineering culture is such that we try to document _all_ PRs as best we can, not just the ones we think might be notable later, so you're encouraged to [search PRs](https://github.com/JustFixNYC/tenants2/pulls?q=is%3Apr+is%3Aclosed) if what you're looking for isn't here.
+
+Another alternative is to look at the history of a file that you know is related to something you want to learn more about. For example, if you're puzzled by `foo.py`, look at the history of that file until you find a commit that sounds interesting, and click on its related PR to learn more about it. Code archaeology is fun!
+
+With that said, here are some of the notable pull requests:
+
+* [Add new, empty eviction free site. (#1800)](https://github.com/JustFixNYC/tenants2/pull/1800) At the time of this writing, the same server actually serves the content for app.justfix.nyc, norent.org, and evictionfreeny.org.  If you want to know more about how this is done, check out this PR, which added a skeleton for the evictionfreeny.org site to the repository.
+
+* [Add very basic server-side rendering. (#16)](https://github.com/JustFixNYC/tenants2/pull/16) This was one of the first PRs made to the repository, and while the architecture has changed since this PR was made (most significantly, we moved to a long-lived HTTP process for SSR in [#839](https://github.com/JustFixNYC/tenants2/pull/839)) the very basics remain the same, at least at the time of this writing (August 2021).
+
+* [Add typesafe GraphQL. (#21)](https://github.com/JustFixNYC/tenants2/pull/21) This introduced GraphQL and Graphene-Django into the codebase, and the architecture hasn't changed much since. The PR description explains a lot of context around why things were done the way they were, what alternatives were tried, and so on.
+
+    One alternative that was _not_ mentioned is that I only really chose GraphQL because I wanted strong typing between server and client: I'd originally wanted to just use REST, but all the software I found for strongly typing REST API calls seemed to require arcane JVM-based tooling.  Eventually I gave up and decided to use GraphQL instead, since it had strong typing built into its specification and Apollo provided NodeJS-based tooling to create TypeScript types from a GraphQL schema.
+
+* [Add optional Celery integration. (#814)](https://github.com/JustFixNYC/tenants2/pull/814) This is architecturally significant.

@@ -14,6 +14,8 @@
 * [Code snippets](Code-snippets) contains some code snippets that
   might be useful for one-off use.
 
+* [PRs of note](PRs-of-note) mentions some notable pull requests that are useful learning opportunities.
+
 * [Development tips](Development-tips) contains various advice that
   is out of the scope of the project README.
 
