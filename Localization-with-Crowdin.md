@@ -45,9 +45,10 @@ In some cases, it may be easier to provide translations by editing a PO file dir
 
 ## Splitting message catalogs
 
-We have a mechanism for splitting our message catalogs into multiple files in a way that ensures that the translations for all our functionality across all our websites served by the Tenant Platform don't need to be sent to the user for each page load. It's a bit analogous to code splitting for JS, but it's slightly more primitive. For more details, see [#1407][].
+We have a mechanism for splitting our message catalogs into multiple files in a way that ensures that the translations for all our functionality across all our websites served by the Tenant Platform don't need to be sent to the user for each page load. It's a bit analogous to code splitting for JS, but it's slightly more primitive. For more details on the implementation, see [#1407][].  Also see [#1800][] for an example of a new split message catalog being added to the site.
 
 [#1407]: https://github.com/JustFixNYC/tenants2/pull/1407
+[#1800]: https://github.com/JustFixNYC/tenants2/pull/1800
 
 ## Translations outside of PO files
 
