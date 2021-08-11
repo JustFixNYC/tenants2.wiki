@@ -14,7 +14,7 @@ Our localization workflow currently has the following rough outline:
 
     During this interim period, in which the main branch contains untranslated strings, try not to push the main branch to production--or if you do, then do so with the understanding that some strings will appear only in English, even if the user is on a different language.
 
-    Once the strings are translated, Crowdin will automatically create a PR containing the new translations. The PR will be called "New Crowdin updates". Squash-merge this PR into the main branch and then 
+    Once the strings are translated, Crowdin will automatically create a PR containing the new translations. The PR will be called "New Crowdin updates". Squash-merge this PR into the main branch.
 
     In some situations, this PR will have merge conflicts with the main branch, but we can resolve them by simply replacing the main branch's translations with the ones in Crowdin's PR (in this sense we always assume Crowdin has the "right" translations). A Python script to automate this process is in [#1724][].
 
