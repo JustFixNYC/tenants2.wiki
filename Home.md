@@ -18,6 +18,8 @@
 
 * [Annoyingly difficult things](Annoyingly-difficult-things) documents some things that are annoyingly difficult to do in the Tenant Platform, particularly compared to other JustFix codebases.
 
+* [History of the user model](History-of-the-user-model) documents the history of the user model and related models, to make it easier to understand why it's structured the way it is, and why some users may have very different data than others.
+
 * [Development tips](Development-tips) contains various advice that
   is out of the scope of the project README.
 
