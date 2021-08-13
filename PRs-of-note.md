@@ -14,7 +14,7 @@ With that said, here are some of the notable pull requests:
 
     One alternative that was _not_ mentioned is that I only really chose GraphQL because I wanted strong typing between server and client: I'd originally wanted to just use REST, but all the software I found for strongly typing REST API calls seemed to require arcane JVM-based tooling.  Eventually I gave up and decided to use GraphQL instead, since it had strong typing built into its specification and Apollo provided NodeJS-based tooling to create TypeScript types from a GraphQL schema.
 
-* [Add optional Celery integration. (#814)](https://github.com/JustFixNYC/tenants2/pull/814) This is architecturally significant.
+* [Add optional Celery integration. (#814)](https://github.com/JustFixNYC/tenants2/pull/814) This is architecturally significant. Relatedly, see [#1641](https://github.com/JustFixNYC/tenants2/pull/1641) for an example of creating a retryable task with Celery, which caused me no small amount of frustration to write.
 
 * [Add Lingui support, take 2. (#1376)](https://github.com/JustFixNYC/tenants2/pull/1376) This introduced Lingui, our internationalization framework, into the codebase. It also illustrates how we used a new `ENABLE_WIP_LOCALES` environment variable to make it possible for us to work on our in-progress Spanish localization without subjecting our users to it.
 
