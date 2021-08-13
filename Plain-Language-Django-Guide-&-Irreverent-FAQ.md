@@ -96,5 +96,18 @@ At the time of this writing (August 2021), we use [Heroku Scheduler](https://dev
 
 * To add a new site, check out site-choices.json, the SITE_CHOICES object, and project/util/site_util.py.
 
+## Magic filenames
 
+In app directories, Django--and sometimes third-party libraries, and sometimes even our own code--treats certain specially-named files in special ways (as long as the app is listed in `settings.INSTALLED_APPS`, that is).
 
+Here are some such special filenames:
+
+* `models.py` - Django always loads any model classes here and automatically generates migrations for them and things like that.
+
+* `admin.py` - Django always loads any administrative views defined in this file and makes them visible on the admin area of the site.
+
+* `schema.py` - Our own code loads this file automatically to register any GraphQL endpoints defined in it.  For more details, see [`project/schema_registry.py`](https://github.com/JustFixNYC/tenants2/blob/master/project/schema_registry.py).
+
+* `tasks.py` - Celery's Django integration automatically loads any tasks defined in this file. For more details, see Celery's guide on [First steps with Django](https://docs.celeryproject.org/en/stable/django/first-steps-with-django.html).
+
+* `management/commands/*.py` - Any Python files added in this directory will be registered as Django management commands. For more details, see Django's guide on [Writing custom django-admin commands](https://docs.djangoproject.com/en/3.2/howto/custom-management-commands/).
