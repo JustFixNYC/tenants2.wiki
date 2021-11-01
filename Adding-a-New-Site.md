@@ -6,13 +6,7 @@ Here are some instructions you might find useful.
 # Adding a new site
 Check out this PR (also listed in [PRs of note](https://github.com/JustFixNYC/tenants2/wiki/PRs-of-note)) to see how to make changes in our codebase that will allow you to start building a new site on the same infrastructure.
 
-```
-Add new, empty eviction free site.
-[#1800](https://github.com/JustFixNYC/tenants2/pull/1800) At the time of this writing, the same server actually serves the
-content for app.justfix.nyc, norent.org, and evictionfreeny.org.
-If you want to know more about how this is done, check out this PR,
-which added a skeleton for the evictionfreeny.org site to the repository.
-```
+* Add new, empty eviction free site.[#1800](https://github.com/JustFixNYC/tenants2/pull/1800) At the time of this writing, the same server actually serves the content for app.justfix.nyc, norent.org, and evictionfreeny.org. If you want to know more about how this is done, check out this PR, which added a skeleton for the evictionfreeny.org site to the repository.
 
 # Setting up local access to your new site
 Once you've added that new code, you can spin up the tenant platform locally (e.g. `docker-compose up`) and add a new Site record via the Django admin page on your local deployment.
