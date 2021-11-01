@@ -8,7 +8,7 @@ Check out this PR (also listed in [PRs of note](https://github.com/JustFixNYC/te
 
 ```
 Add new, empty eviction free site.
-([#1800](https://github.com/JustFixNYC/tenants2/pull/1800)) At the time of this writing, the same server actually serves the
+[#1800](https://github.com/JustFixNYC/tenants2/pull/1800) At the time of this writing, the same server actually serves the
 content for app.justfix.nyc, norent.org, and evictionfreeny.org.
 If you want to know more about how this is done, check out this PR,
 which added a skeleton for the evictionfreeny.org site to the repository.
