@@ -31,14 +31,12 @@ demo.justfix.nyc                  weird-name-3
 ```
 
 2. Add a new domain. The easiest way to do this is to add a new prefix to the `.justfix.nyc` domain.
-Click `add domain` and enter `demo-<sitename>.justfix.nyc`. That is the naming convention we started with `demo-whoownswhat.justfix.nyc`.
-
-
-This will add a new record to the list and give you a DNS target. Copy that.
+* Click `add domain` and enter `demo-<sitename>.justfix.nyc`. That is the naming convention we started with `demo-whoownswhat.justfix.nyc`.
+* This will add a new record to the list and give you a DNS target. Copy that.
 
 3. Half our domains are registered on Name.com and half are on AWS's Route53. Find the right place for the top level domain you're trying to create a subdomain for. Justfix.nyc is on Amazon.
 
-Add a new CNAME record to the domain registration, like:
+* Add a new CNAME record to the domain registration, like:
 ```
 Record name: demo-<sitename>.justfix.nyc
 Record type: CNAME
@@ -50,4 +48,4 @@ Routing policy: simple
 
 4. Test it out!
 
-Give the DNS a minute to propagate, then go to `demo-<sitename>.justfix.nyc` and look upon your works!
+* Give the DNS a minute to propagate, then go to `demo-<sitename>.justfix.nyc` and look upon your works!
