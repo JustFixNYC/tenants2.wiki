@@ -14,7 +14,7 @@ Once you've added that new code, you can spin up the tenant platform locally (e.
 
 See the [NoRent.org part of the README](https://github.com/JustFixNYC/tenants2/wiki/PRs-of-note) for instructions on this.
 
-After doing that, you should be able to go to, for example, localhost.<sitename>:8000 to see your new site.
+After doing that, you should be able to go to, for example, `localhost.<sitename>:8000` to see your new site.
 
 
 # Adding a subdomain 
