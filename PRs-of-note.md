@@ -21,3 +21,5 @@ With that said, here are some of the notable pull requests:
 * [Add EFNY admin data downloads. (#1913)](https://github.com/JustFixNYC/tenants2/pull/1913) Sometimes we need to provide data downloads for our partners in CSV and/or JSON format. Here's an example of how to do that.
 
 * [Add a shortlinks Django app. (#2167)](https://github.com/JustFixNYC/tenants2/pull/2167) This is a nice, small example of adding a new Django app to the project, as well as adding new permissions for a user group (Outreach Coordinators) to be able to edit its models in the Django admin.
+
+* [Add a new issues form for LA Letter Builder. (#2269)](https://github.com/JustFixNYC/tenants2/pull/2269) This is a soup-to-nuts example of adding a new form that saves information to the database, including SessionUpdatingFormSubmitter, a new variable in AllSessionInfo, a new database table, a new `commondata` JSON file, and tests.
