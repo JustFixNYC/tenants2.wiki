@@ -1,6 +1,6 @@
 The tenant platform currently has two deployments:
 
-* The **development** deployment is synced to the [`master`](https://github.com/JustFixNYC/tenants2/tree/master) branch and hosted at [tenants2-dev.herokuapp.com](https://tenants2-dev.herokuapp.com/).
+* The **development** deployment is synced to the [`master`](https://github.com/JustFixNYC/tenants2/tree/master) branch and hosted at [demo.justfix.org](https://demo.justfix.org).
 
 * The **production** deployment is synced to the [`production`](https://github.com/JustFixNYC/tenants2/tree/production) branch and hosted at [app.justfix.nyc](https://app.justfix.nyc/).
 
